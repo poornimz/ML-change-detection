@@ -1,0 +1,60 @@
+# ==========================================
+# Datasets (Train, Validation, Test)
+# ==========================================
+train/
+val/
+test/
+# Ignore common image/satellite data files if placed elsewhere
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# ==========================================
+# Model Checkpoints & Training Logs
+# ==========================================
+checkpoints/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.log
+train.log
+runs/
+wandb/
+
+# ==========================================
+# Python Bytecode & Environments
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+.conda/
+
+# ==========================================
+# Jupyter Notebooks (data_exploration.ipynb)
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ==========================================
+# IDEs & OS Generated Files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

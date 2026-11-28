@@ -1,0 +1,36 @@
+
+seed: 42
+
+paths:
+  train_pre: "c:/Users/Admin/Downloads/New folder/train/train/pre-event"
+  train_post: "c:/Users/Admin/Downloads/New folder/train/train/post-event"
+  train_target: "c:/Users/Admin/Downloads/New folder/train/train/target"
+  val_pre: "c:/Users/Admin/Downloads/New folder/val/val/pre-event"
+  val_post: "c:/Users/Admin/Downloads/New folder/val/val/post-event"
+  val_target: "c:/Users/Admin/Downloads/New folder/val/val/target"
+  test_pre: "c:/Users/Admin/Downloads/New folder/test/test/pre-event"
+  test_post: "c:/Users/Admin/Downloads/New folder/test/test/post-event"
+  test_target: "c:/Users/Admin/Downloads/New folder/test/test/target"
+  checkpoint_dir: "checkpoints"
+
+data:
+  img_size: 512
+  batch_size: 8
+  num_workers: 4
+
+model:
+  architecture: "unet"  # "unet", "unetplusplus"
+  backbone: "resnet34"  # e.g., "resnet34", "efficientnet-b2"
+  pretrained: true
+  in_channels: 4        # 3 (pre-event RGB) + 1 (post-event SAR)
+  classes: 1            # Binary output channel
+  fusion: "early"       # "early" or "siamese"
+
+training:
+  epochs: 20
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  bce_weight: 1.0
+  dice_weight: 1.0
+  pos_weight: 2.0       # Weight for positive class pixels (Change) due to imbalance
+  gradient_accumulation_steps: 1
